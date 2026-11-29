@@ -16,7 +16,7 @@
   "adults": 1,
   "active": true
  },
- "updated_at": "2026-11-29T22:10:55+09:00",
+ "updated_at": "2026-11-30T08:15:37+09:00",
  "directions": {
   "out": {
    "from": "SEL",
@@ -25,7 +25,7 @@
     "2027-06-29": {
      "economy": {
       "miles": 22500,
-      "checked_at": "2026-11-29T22:06:18+09:00",
+      "checked_at": "2026-11-30T08:11:05+09:00",
       "source": "detail",
       "first_seen": "2026-11-29T22:05:24+09:00",
       "prev_miles": 26500,
@@ -34,14 +34,69 @@
        {
         "from": "GMP",
         "to": "CTS",
+        "dep": "08:40",
+        "arr": "15:05",
+        "stops": 1,
+        "miles": 22500
+       },
+       {
+        "from": "GMP",
+        "to": "CTS",
+        "dep": "08:40",
+        "arr": "16:00",
+        "stops": 1,
+        "miles": 22500
+       },
+       {
+        "from": "GMP",
+        "to": "CTS",
         "dep": "15:45",
         "arr": "21:30",
         "stops": 1,
-        "miles": 22500,
-        "operated_by": "Japan Airlines"
+        "miles": 22500
+       },
+       {
+        "from": "GMP",
+        "to": "CTS",
+        "dep": "15:45",
+        "arr": "22:05",
+        "stops": 1,
+        "miles": 22500
+       },
+       {
+        "from": "GMP",
+        "to": "CTS",
+        "dep": "15:45",
+        "arr": "22:20",
+        "stops": 1,
+        "miles": 22500
+       },
+       {
+        "from": "ICN",
+        "to": "CTS",
+        "dep": "08:00",
+        "arr": "14:10",
+        "stops": 1,
+        "miles": 35500
+       },
+       {
+        "from": "GMP",
+        "to": "CTS",
+        "dep": "16:10",
+        "arr": "22:05",
+        "stops": 1,
+        "miles": 35500
+       },
+       {
+        "from": "GMP",
+        "to": "CTS",
+        "dep": "16:10",
+        "arr": "22:20",
+        "stops": 1,
+        "miles": 35500
        }
       ],
-      "detail_checked_at": "2026-11-29T22:06:18+09:00"
+      "detail_checked_at": "2026-11-30T08:11:05+09:00"
      }
     }
    }
@@ -53,7 +108,7 @@
     "2027-07-05": {
      "economy": {
       "miles": null,
-      "checked_at": "2026-11-29T22:10:55+09:00",
+      "checked_at": "2026-11-30T08:15:37+09:00",
       "source": "calendar"
      }
     }
