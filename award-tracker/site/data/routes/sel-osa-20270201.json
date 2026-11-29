@@ -16,7 +16,7 @@
   "adults": 1,
   "active": true
  },
- "updated_at": "2026-11-25T08:23:40+09:00",
+ "updated_at": "2026-11-29T21:56:27+09:00",
  "directions": {
   "out": {
    "from": "SEL",
@@ -2212,7 +2212,7 @@
     "2027-02-10": {
      "economy": {
       "miles": null,
-      "checked_at": "2026-11-24T21:54:58+09:00",
+      "checked_at": "2026-11-29T21:56:27+09:00",
       "source": "calendar"
      }
     },
