@@ -200,25 +200,27 @@ async function gh(path, opts = {}) {
   if (res.status === 401 || res.status === 403) throw new Error("GitHub 토큰이 맞지 않거나 권한(Contents 쓰기)이 없어요");
   return res;
 }
-async function readMarks() {
-  const res = await gh(`/contents/${MARKS_PATH}?ref=main&t=${Date.now()}`);
-  if (res.status === 404) return { data: { marks: [] }, sha: null };
+// 저장소의 JSON 파일({key: [...]})을 GitHub API 로 읽고 써요. marks.json · requests.json 이 같이 써요.
+async function readRepoJson(path, key) {
+  const res = await gh(`/contents/${path}?ref=main&t=${Date.now()}`);
+  if (res.status === 404) return { data: { [key]: [] }, sha: null };
   if (!res.ok) throw new Error(`GitHub 읽기 실패 (${res.status})`);
   const j = await res.json();
   return { data: JSON.parse(b64decode(j.content)), sha: j.sha };
 }
-// change(marks) → 새 marks. 다른 기기와 동시에 쓰면(sha 충돌) 한 번 더 읽어서 다시 써요.
-async function writeMarks(change, message) {
+// change(list) → 새 list. 다른 기기 · PC 와 동시에 쓰면(sha 충돌) 한 번 더 읽어서 다시 써요.
+async function writeRepoJson(path, key, change, message) {
   for (let i = 0; i < 3; i++) {
-    const { data, sha } = await readMarks();
-    const body = { message, branch: "main", content: b64encode(JSON.stringify({ ...data, marks: change(data.marks || []) }, null, 1) + "\n") };
+    const { data, sha } = await readRepoJson(path, key);
+    const body = { message, branch: "main", content: b64encode(JSON.stringify({ ...data, [key]: change(data[key] || []) }, null, 1) + "\n") };
     if (sha) body.sha = sha;
-    const res = await gh(`/contents/${MARKS_PATH}`, { method: "PUT", body: JSON.stringify(body) });
+    const res = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify(body) });
     if (res.ok) return;
     if (res.status !== 409 && res.status !== 422) throw new Error(`GitHub 저장 실패 (${res.status})`);
   }
   throw new Error("다른 저장과 겹쳤어요. 잠시 뒤 다시 눌러 주세요");
 }
+const writeMarks = (change, message) => writeRepoJson(MARKS_PATH, "marks", change, message);
 const sameMark = (a, b) => a.route_id === b.route_id && a.direction === b.direction && a.date === b.date && (a.cabin || "economy") === (b.cabin || "economy");
 
 // 아직 앱 데이터에 반영 전인 표시를 이 기기에서 먼저 보여줘요. 반영됐거나 1시간 지난 것은 지워요.
@@ -249,8 +251,44 @@ function applyPending(rid, dirs) {
   savePending(keep);
 }
 
-// 이 날짜 다시 조회: 요청 문장을 만들어 복사해요. 사용자가 Claude 대화창(집 PC 세션)에 보내면
-// PC 의 Claude 가 refresh 명령으로 그 날짜만 다시 조회해요 (PLAYBOOK 7장). 앱이 PC 를 직접 부르지는 않아요.
+// 이 날짜 다시 조회: GitHub 연결이 있으면 award-tracker/requests.json 에 요청을 더해요.
+// 집 PC 의 대기 프로그램(pc/request_watcher.pyw)이 1분마다 확인해서, 2분 모았다가 Claude 로 그 날짜만 조회하고 앱에 올려요.
+// 연결이 없으면 예전처럼 요청 문장을 복사해 Claude 대화창에 붙여 넣어요 (PLAYBOOK 7장).
+const REQ_PATH = "award-tracker/requests.json";
+const sameReq = (a, b) => a.route_id === b.route_id && a.direction === b.direction && a.date === b.date;
+const REQ_STATE = {
+  pending: "요청됨 · 집 PC 가 1~3분 안에 조회를 시작해요",
+  running: "조회 중 · 천천히 클릭해서 5~15분쯤 걸려요",
+  done: "조회 끝 · 1~2분 뒤 앱에 반영돼요 (새로고침)",
+  failed: "조회하지 못했어요",
+};
+function reqStateHTML(x) {
+  if (!x) return "";
+  const when = (x.finished_at || x.started_at || x.requested_at || "").slice(11, 16);
+  return `<b>${esc(REQ_STATE[x.status] || x.status)}</b>${x.status === "failed" && x.message ? ` (${esc(x.message)})` : ""}`
+    + ` <span class="muted">${esc(when)}</span>`;
+}
+// 패널이 열려 있는 동안 30초마다 요청 상태를 다시 읽어요 (끝나거나 20분 지나면 멈춤).
+let reqTimer = null;
+async function watchReq(key, out, btn) {
+  clearTimeout(reqTimer);
+  const t0 = Date.now();
+  const tick = async () => {
+    if (!document.body.contains(out)) return;
+    try {
+      const { data } = await readRepoJson(REQ_PATH, "requests");
+      const x = (data.requests || []).filter((r) => sameReq(r, key)).pop();
+      if (!x) return;
+      out.innerHTML = `<p class="muted small refresh-note">${reqStateHTML(x)}</p>`;
+      out.hidden = false;
+      const busy = x.status === "pending" || x.status === "running";
+      if (btn) { btn.disabled = busy; btn.textContent = busy ? "요청됨 ✓" : "↻ 이 날짜 다시 조회"; }
+      if (busy && Date.now() - t0 < 20 * 60 * 1000) reqTimer = setTimeout(tick, 30000);
+    } catch {}
+  };
+  await tick();
+}
+
 const DIR_NAME = { out: "가는 편", back: "오는 편" };
 function refreshText(rid, dir, iso, from, to) {
   return `마일 좌석 다시 조회: ${routeTitle(from, to)} ${DIR_NAME[dir]} ${mdDow(iso)}\n`
@@ -495,6 +533,8 @@ async function renderMain(want) {
     document.getElementById("daybox").innerHTML = st.day
       ? dayHTML(st.day, st.cabin, days[st.day] ? days[st.day][st.cabin] : undefined, t, back ? r.to : r.from, back ? r.from : r.to, doc.updated_at, r.id, back ? "back" : "out")
       : "";
+    const rout = document.getElementById("refresh-out");
+    if (rout && ghToken()) watchReq({ route_id: r.id, direction: back ? "back" : "out", date: st.day }, rout, document.getElementById("refresh-btn"));
     document.getElementById("tripbox").innerHTML = round ? tripHTML(dirs, r, st.cabin, st.nights) : "";
   };
 
@@ -543,12 +583,31 @@ async function renderMain(want) {
     }
     const b = ev.target.closest("#refresh-btn");
     if (!b) return;
-    const text = b.dataset.text;
     const out = document.getElementById("refresh-out");
+    if (ghToken()) {
+      const key = { route_id: r.id, direction: st.dir, date: st.day };
+      const back = st.dir === "back";
+      const label = `${back ? r.to : r.from}→${back ? r.from : r.to} ${mdDow(st.day)}`;
+      b.disabled = true;
+      out.hidden = false;
+      out.textContent = "요청을 GitHub 에 저장하는 중…";
+      try {
+        await writeRepoJson(REQ_PATH, "requests", (rs) => rs.some((x) => sameReq(x, key) && (x.status === "pending" || x.status === "running"))
+          ? rs
+          : [...rs.filter((x) => !sameReq(x, key)), { ...key, id: `${r.id}-${st.dir}-${st.day}-${Date.now()}`, label, requested_at: kstStamp(), status: "pending" }],
+          `마일 좌석 다시 조회 요청: ${label}`);
+        await watchReq(key, out, b);
+      } catch (err) {
+        b.disabled = false;
+        out.textContent = `요청하지 못했어요: ${err.message}`;
+      }
+      return;
+    }
+    const text = b.dataset.text;
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch {}
     out.innerHTML = `<pre class="snippet">${esc(text)}</pre>
-      <p class="muted small refresh-note">${copied ? "<b>복사했어요.</b> " : "위 글자를 길게 눌러 복사해 주세요. "}휴대폰의 Claude 대화창(집 PC에 연결된 대화)에 붙여 넣어 보내면, PC가 이 날짜만 다시 조회해요. 천천히 클릭하느라 5~10분쯤 걸리고, 끝나면 앱에 반영돼요.</p>`;
+      <p class="muted small refresh-note">${copied ? "<b>복사했어요.</b> " : "위 글자를 길게 눌러 복사해 주세요. "}휴대폰의 Claude 대화창(집 PC에 연결된 대화)에 붙여 넣어 보내면, PC가 이 날짜만 다시 조회해요. GitHub 을 연결하면 버튼만 눌러도 자동으로 조회돼요. <a href="#github">연결하기 →</a></p>`;
     out.hidden = false;
     b.textContent = copied ? "복사됨 ✓ 대화창에 붙여 넣어 주세요" : "↻ 이 날짜 다시 조회";
   };

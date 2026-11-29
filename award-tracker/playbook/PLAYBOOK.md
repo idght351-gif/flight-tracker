@@ -175,6 +175,7 @@ python award-tracker/tools/award.py refresh sel-osa-20270201 out 2027-03-01
 4. 4장 그대로: 탭 닫기 → `finish ok` → `publish` → 사용자에게 한 줄 보고 (예: "3/1 SEL→OSA 6,000마일 · 세금 56 USD · GMP→KIX, ICN→UKB").
 - 0장 "천천히 · 무리하지 않기 · 멈추는 때" 는 똑같이 지켜요. 직전 조회가 얼마 전이면 그대로 하되, 짧은 시간에 요청이 여러 번 오면 한 번에 모아서 해요.
 - 요청이 와야만 해요. 스스로 반복 · 예약하지 않아요.
+- **자동 처리 (2026-11-30)**: 앱에 GitHub 이 연결돼 있으면 버튼이 요청을 `award-tracker/requests.json` 에 저장하고, 집 PC 의 대기 프로그램(`pc/request-watcher.cmd`)이 1분마다 확인해 2분 모은 뒤 Claude 를 실행해요. 이때 Claude 는 받은 refresh 명령들을 이 장 순서대로 하고, **사람이 없으니 묻지 않고** 0장의 "사람이 없을 때" finish 를 따라요. 여러 명령이면 같은 조회에 이어 붙여(refresh 가 3시간 안의 진행 중 조회를 이어 씀) 마지막에 한 번만 finish ok → publish. 요청 상태(대기 · 조회 중 · 끝 · 실패)는 대기 프로그램이 `award.py requests claim/close` 로 바꿔요. 하루 조회 횟수 상한은 두지 않아요 (사용자 지시).
 
 ## 가르친 기록
 

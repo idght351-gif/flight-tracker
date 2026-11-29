@@ -395,3 +395,43 @@ class Marks(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RequestTests(Base):
+    """휴대폰 앱의 다시 조회 요청 (requests.json) — git 없이 (push=False)."""
+
+    def reqs(self):
+        return json.loads(self.P.requests.read_text(encoding="utf-8"))["requests"]
+
+    def test_claim_close_and_commands(self):
+        award.write_json(self.P.requests, {"requests": [
+            {"id": "a", "route_id": ROUTE["id"], "direction": "out", "date": "2027-06-22", "requested_at": "2026-11-25T05:30:00+09:00", "status": "pending"},
+            {"id": "b", "route_id": ROUTE["id"], "direction": "out", "date": "2027-06-21", "requested_at": "2026-11-25T05:31:00+09:00", "status": "pending"},
+            {"id": "c", "route_id": ROUTE["id"], "direction": "back", "date": "2027-07-01", "requested_at": "2026-11-25T05:32:00+09:00", "status": "pending"},
+            {"id": "old", "route_id": ROUTE["id"], "direction": "out", "date": "2027-06-25", "status": "done", "finished_at": "2026-11-20T05:00:00+09:00"},
+        ]})
+        picked = award.claim_requests(self.P, push=False)
+        self.assertEqual([x["id"] for x in picked], ["a", "b", "c"])
+        self.assertTrue(all(x["status"] == "running" for x in self.reqs() if x["id"] != "old"))
+        cmds = award.refresh_commands(picked)
+        self.assertEqual(cmds, [f"python award-tracker/tools/award.py refresh {ROUTE['id']} out 2027-06-21 2027-06-22",
+                                f"python award-tracker/tools/award.py refresh {ROUTE['id']} back 2027-07-01"])
+        done = award.close_requests(self.P, ok=False, message="보안 확인", push=False)
+        self.assertEqual(len(done), 3)
+        left = self.reqs()
+        self.assertEqual({x["id"] for x in left}, {"a", "b", "c"})   # 3일 지난 끝난 요청은 지움
+        self.assertTrue(all(x["status"] == "failed" and x["message"] == "보안 확인" for x in left))
+
+    def test_commands_split_by_three_dates(self):
+        reqs = [{"route_id": "r", "direction": "out", "date": f"2027-06-2{i}"} for i in range(5)]
+        self.assertEqual(len(award.refresh_commands(reqs)), 2)
+
+    def test_no_requests_file(self):
+        self.assertEqual(award.claim_requests(self.P, push=False), [])
+
+    def test_refresh_continues_running_refresh_run(self):
+        award.refresh_start(self.P, ROUTE["id"], "out", ["2027-06-21"])
+        first = json.loads(self.P.alerts.read_text(encoding="utf-8"))["run_id"]
+        self.set_now("2026-11-25T06:10:00+09:00")
+        award.refresh_start(self.P, ROUTE["id"], "back", ["2027-07-01"])
+        self.assertEqual(json.loads(self.P.alerts.read_text(encoding="utf-8"))["run_id"], first)

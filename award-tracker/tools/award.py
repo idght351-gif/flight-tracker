@@ -62,6 +62,7 @@ class Paths:
         self.route_dir = self.data / "routes"
         self.alerts = self.data / "alerts.json"
         self.marks = self.root / "marks.json"   # 휴대폰 앱에서 직접 확인해 남긴 표시 (앱이 GitHub 에 바로 씀)
+        self.requests = self.root / "requests.json"   # 휴대폰 앱의 "이 날짜 다시 조회" 요청 (앱이 GitHub 에 바로 씀, PC 대기 프로그램이 처리)
 
     def route_file(self, rid: str) -> Path:
         return self.route_dir / f"{rid}.json"
@@ -606,8 +607,13 @@ def refresh_start(P: Paths, route_id: str, direction: str, dates: list[str]) -> 
     if len(dates) > REFRESH_MAX_DATES:
         raise AwardError(f"한 번에 {REFRESH_MAX_DATES}일까지 다시 조회해요 (검색 한 번에 날짜 띠 이동 3번까지)")
     cabins = [c for c in r["cabins"] if not settings.get("search_cabins") or c in settings["search_cabins"]]
-    run = {**new_run(), "mode": "refresh"}
-    write_json(P.alerts, run)
+    # 요청 여러 건을 한 번에 조회할 때: 3시간 안에 시작한 다시 조회가 아직 진행 중이면 그 조회에 이어 붙여요 (알림 · 검색 수 유지)
+    cur = read_json(P.alerts) or {}
+    started = cur.get("started_at")
+    keep = (cur.get("status") == "running" and cur.get("mode") == "refresh" and started
+            and now() - datetime.fromisoformat(started) < timedelta(hours=3))
+    if not keep:
+        write_json(P.alerts, {**new_run(), "mode": "refresh"})
     old = read_json(P.index, {}) or {}
     runner = {**(old.get("runner") or {}), "status": "running", "started_at": ts(now()), "message": None}
     build_index(P, settings, routes, runner)
@@ -622,6 +628,99 @@ def print_refresh(x: dict) -> None:
               f"{days}  [{x['route_id']} · {DIRS[x['direction']]}]")
     print("순서: 2-1~2-7 검색 → 2-8 달(" + ", ".join(x["months"]) + ") → 2-9 그 날짜 캘린더 값만 save"
           " → 3-1 날짜 → 3-2~3-4 상세 save (다음 날짜는 3-1b 날짜 띠) → 4장")
+
+
+# ------------------------------------------------------------ 휴대폰 앱의 다시 조회 요청 (자동)
+# requests.json: {"requests": [{"id", "route_id", "direction", "date", "label", "requested_at",
+#                               "status": "pending" | "running" | "done" | "failed", "started_at", "finished_at", "message"}]}
+# 앱이 pending 으로 한 줄 더하고, 집 PC 의 대기 프로그램(pc/request_watcher.pyw)이
+# claim(→ running) → Claude 로 조회 → close(→ done / failed) 해요. 끝난 요청은 3일 뒤 지워요.
+REQ_KEEP = timedelta(days=3)
+
+
+def _git(P: Paths, *a):
+    return subprocess.run(["git", *a], cwd=P.root.parent, capture_output=True, text=True, encoding="utf-8")
+
+
+def update_requests(P: Paths, change, message: str, push: bool = True):
+    """requests.json 을 최신으로 받아 change(list) → list 로 고치고 올려요. 앱과 동시에 쓰면 다시 받아서 한 번 더 해요."""
+    rel = P.requests.relative_to(P.root.parent).as_posix()
+    for i in range(3):
+        if push:
+            p = _git(P, "pull", "--rebase", "--autostash")
+            if p.returncode != 0:
+                _git(P, "rebase", "--abort")
+        cur = (read_json(P.requests, {}) or {}).get("requests") or []
+        new = change([dict(x) for x in cur])
+        if new == cur:
+            return new
+        write_json(P.requests, {"requests": new})
+        if not push:
+            return new
+        _git(P, "add", rel)
+        c = _git(P, "commit", "-m", message, "--", rel)
+        if c.returncode != 0:
+            raise AwardError("commit 실패:\n" + c.stdout + c.stderr)
+        p = _git(P, "pull", "--rebase", "--autostash")
+        if p.returncode == 0 and _git(P, "push").returncode == 0:
+            return new
+        _git(P, "rebase", "--abort")
+        _git(P, "reset", "--mixed", "HEAD~1")   # 방금 만든 요청 commit 만 되돌리고 다시 받아서 한 번 더
+        _git(P, "checkout", "--", rel)
+        time.sleep(3 * (i + 1))
+    raise AwardError("requests.json 을 올리지 못했어요 (다시 시도해 주세요)")
+
+
+def claim_requests(P: Paths, push: bool = True) -> list[dict]:
+    """기다리는 요청(과 지난번에 끝나지 못한 요청)을 '조회 중'으로 바꾸고, 그 목록을 돌려줘요."""
+    stamp = ts(now())
+    picked = []
+
+    def change(reqs):
+        picked.clear()
+        for x in reqs:
+            if x.get("status") in ("pending", "running"):
+                x.update({"status": "running", "started_at": stamp})
+                picked.append(dict(x))
+        return reqs
+
+    update_requests(P, change, "마일 좌석 다시 조회 시작", push)
+    return picked
+
+
+def close_requests(P: Paths, ok: bool, message: str | None = None, push: bool = True) -> list[dict]:
+    """'조회 중' 요청을 끝남(done) 또는 실패(failed)로 바꾸고, 3일 지난 끝난 요청은 지워요."""
+    t = now()
+    done = []
+
+    def change(reqs):
+        done.clear()
+        keep = []
+        for x in reqs:
+            if x.get("status") == "running":
+                x.update({"status": "done" if ok else "failed", "finished_at": ts(t), "message": message})
+                done.append(dict(x))
+            fin = x.get("finished_at")
+            if x.get("status") in ("done", "failed") and fin and t - datetime.fromisoformat(fin) > REQ_KEEP:
+                continue
+            keep.append(x)
+        return keep
+
+    update_requests(P, change, "마일 좌석 다시 조회 " + ("끝" if ok else "실패"), push)
+    return done
+
+
+def refresh_commands(reqs: list[dict]) -> list[str]:
+    """요청을 노선 · 방향별로 묶어 refresh 명령으로 (한 명령에 날짜 3일까지)."""
+    groups = {}
+    for x in reqs:
+        groups.setdefault((x["route_id"], x["direction"]), set()).add(x["date"])
+    cmds = []
+    for (rid, d), dates in groups.items():
+        ds = sorted(dates)
+        for i in range(0, len(ds), REFRESH_MAX_DATES):
+            cmds.append(f"python award-tracker/tools/award.py refresh {rid} {d} " + " ".join(ds[i:i + REFRESH_MAX_DATES]))
+    return cmds
 
 
 # ------------------------------------------------------------ 휴대폰 앱의 직접 확인 표시
@@ -844,6 +943,10 @@ def main(argv=None) -> int:
     rf.add_argument("direction", choices=list(DIRS))
     rf.add_argument("dates", nargs="+", help="예: 2027-03-01")
     sub.add_parser("apply-marks")
+    rq = sub.add_parser("requests", help="(PC 대기 프로그램) 휴대폰 앱의 다시 조회 요청 처리")
+    rq.add_argument("action", choices=["claim", "close"])
+    rq.add_argument("--failed", action="store_true", help="close 때 실패로 표시")
+    rq.add_argument("--message")
     a = sub.add_parser("send-alerts")
     a.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
@@ -881,6 +984,17 @@ def main(argv=None) -> int:
             print("\n".join(apply_marks(P)))
         elif args.cmd == "refresh":
             print_refresh(refresh_start(P, args.route_id, args.direction, args.dates))
+        elif args.cmd == "requests":
+            if args.action == "claim":
+                reqs = claim_requests(P)
+                if not reqs:
+                    print("기다리는 요청이 없어요.")
+                for x in reqs:
+                    print(f"요청: {x.get('label') or ''} [{x['route_id']} {x['direction']} {x['date']}]")
+                print("\n".join(refresh_commands(reqs)))
+            else:
+                done = close_requests(P, not args.failed, args.message)
+                print(f"요청 {len(done)}건을 {'실패' if args.failed else '끝남'}으로 표시했어요.")
         elif args.cmd == "send-alerts":
             print(send_alerts(P, args.dry_run))
     except AwardError as e:
