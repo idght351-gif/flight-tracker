@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated_at": "2026-11-29T21:56:31+09:00",
+ "updated_at": "2026-11-29T22:10:57+09:00",
  "settings": {
   "max_searches_per_run": 4,
   "max_details_per_route": 8,
@@ -22,7 +22,7 @@
  },
  "runner": {
   "status": "ok",
-  "last_run_at": "2026-11-29T21:56:31+09:00",
+  "last_run_at": "2026-11-29T22:10:57+09:00",
   "next_run_at": null,
   "message": null,
   "searches": 2,
@@ -108,6 +108,46 @@
     }
    },
    "last_checked_at": "2026-11-29T21:56:27+09:00"
+  },
+  {
+   "id": "sel-cts-20270629",
+   "name": "서울 → 삿포로",
+   "from": "SEL",
+   "to": "CTS",
+   "start": "2027-06-29",
+   "end": "2027-06-29",
+   "return_start": "2027-07-05",
+   "return_end": "2027-07-05",
+   "cabins": [
+    "economy"
+   ],
+   "target_miles": null,
+   "nonstop": false,
+   "adults": 1,
+   "active": true,
+   "summary": {
+    "out": {
+     "economy": {
+      "min": 22500,
+      "min_date": "2027-06-29",
+      "hit": 0,
+      "avail": 1,
+      "checked": 1,
+      "fresh": 1
+     }
+    },
+    "back": {
+     "economy": {
+      "min": null,
+      "min_date": null,
+      "hit": 0,
+      "avail": 0,
+      "checked": 1,
+      "fresh": 0
+     }
+    }
+   },
+   "last_checked_at": "2026-11-29T22:10:55+09:00"
   }
  ]
 }

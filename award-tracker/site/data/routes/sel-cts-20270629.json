@@ -1,0 +1,63 @@
+{
+ "route": {
+  "id": "sel-cts-20270629",
+  "name": "서울 → 삿포로",
+  "from": "SEL",
+  "to": "CTS",
+  "start": "2027-06-29",
+  "end": "2027-06-29",
+  "return_start": "2027-07-05",
+  "return_end": "2027-07-05",
+  "cabins": [
+   "economy"
+  ],
+  "target_miles": null,
+  "nonstop": false,
+  "adults": 1,
+  "active": true
+ },
+ "updated_at": "2026-11-29T22:10:55+09:00",
+ "directions": {
+  "out": {
+   "from": "SEL",
+   "to": "CTS",
+   "days": {
+    "2027-06-29": {
+     "economy": {
+      "miles": 22500,
+      "checked_at": "2026-11-29T22:06:18+09:00",
+      "source": "detail",
+      "first_seen": "2026-11-29T22:05:24+09:00",
+      "prev_miles": 26500,
+      "seats": "2+",
+      "flights": [
+       {
+        "from": "GMP",
+        "to": "CTS",
+        "dep": "15:45",
+        "arr": "21:30",
+        "stops": 1,
+        "miles": 22500,
+        "operated_by": "Japan Airlines"
+       }
+      ],
+      "detail_checked_at": "2026-11-29T22:06:18+09:00"
+     }
+    }
+   }
+  },
+  "back": {
+   "from": "CTS",
+   "to": "SEL",
+   "days": {
+    "2027-07-05": {
+     "economy": {
+      "miles": null,
+      "checked_at": "2026-11-29T22:10:55+09:00",
+      "source": "calendar"
+     }
+    }
+   }
+  }
+ }
+}

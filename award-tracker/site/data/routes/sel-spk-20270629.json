@@ -1,0 +1,32 @@
+{
+ "route": {
+  "id": "sel-spk-20270629",
+  "name": "서울 → 삿포로",
+  "from": "SEL",
+  "to": "SPK",
+  "start": "2027-06-29",
+  "end": "2027-06-29",
+  "return_start": "2027-07-05",
+  "return_end": "2027-07-05",
+  "cabins": [
+   "economy"
+  ],
+  "target_miles": null,
+  "nonstop": false,
+  "adults": 1,
+  "active": true
+ },
+ "updated_at": null,
+ "directions": {
+  "out": {
+   "from": "SEL",
+   "to": "SPK",
+   "days": {}
+  },
+  "back": {
+   "from": "SPK",
+   "to": "SEL",
+   "days": {}
+  }
+ }
+}
