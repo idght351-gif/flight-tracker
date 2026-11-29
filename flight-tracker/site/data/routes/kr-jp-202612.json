@@ -17,8 +17,8 @@
     },
     {
       "date": "2026-11-29",
-      "checked_at": "2026-11-29T14:44:30+09:00",
-      "price": 217089,
+      "checked_at": "2026-11-29T22:10:52+09:00",
+      "price": 234643,
       "error": null,
       "airline": "제주항공",
       "flight_number": "7C 1372",
@@ -31,7 +31,7 @@
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/7C.png",
       "options": [
         {
-          "price": 217089,
+          "price": 234643,
           "airline": "제주항공",
           "flight_number": "7C 1372",
           "depart_time": "18:20",
@@ -304,15 +304,15 @@
   },
   "status": "active",
   "summary": {
-    "current": 217089,
+    "current": 234643,
     "current_date": "2026-11-29",
     "prev": 217043,
     "min": 217043,
-    "max": 217089,
-    "avg": 217066,
+    "max": 234643,
+    "avg": 225843,
     "days": 2
   },
-  "updated_at": "2026-11-29T21:56:46+09:00",
+  "updated_at": "2026-11-29T22:10:52+09:00",
   "next_check": null,
   "last_check": null,
   "schedule_kst": []
