@@ -107,9 +107,32 @@
       "dep_airport": "ICN",
       "arr_airport": "CTS",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
+      "return_airline": "Trinity Airways",
+      "return_flight_number": "TW 264",
+      "return_depart_time": "14:30",
+      "return_arrive_time": "17:40",
+      "return_stops": 0,
+      "return_dep_airport": "CTS",
+      "return_arr_airport": "ICN",
+      "return_airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png"
+    },
+    {
+      "date": "2026-11-29",
+      "checked_at": "2026-11-29T14:44:30+09:00",
+      "price": 621411,
+      "error": null,
+      "airline": "Trinity Airways",
+      "flight_number": "TW 263",
+      "depart_time": "10:10",
+      "arrive_time": "13:00",
+      "stops": 0,
+      "duration_min": 170,
+      "dep_airport": "ICN",
+      "arr_airport": "CTS",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
       "return_options": [
         {
-          "price": 621343,
+          "price": 621411,
           "airline": "Trinity Airways",
           "flight_number": "TW 264",
           "depart_time": "14:30",
@@ -121,7 +144,7 @@
           "date": "2027-07-05"
         },
         {
-          "price": 689455,
+          "price": 689538,
           "airline": "대한항공",
           "flight_number": "KE 762",
           "depart_time": "14:30",
@@ -133,7 +156,7 @@
           "date": "2027-07-05"
         },
         {
-          "price": 689455,
+          "price": 689538,
           "airline": "대한항공",
           "flight_number": "KE 766",
           "depart_time": "15:05",
@@ -145,7 +168,7 @@
           "date": "2027-07-05"
         },
         {
-          "price": 739600,
+          "price": 739693,
           "airline": "대한항공",
           "flight_number": "KE 770",
           "depart_time": "16:20",
@@ -167,7 +190,7 @@
       "return_airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
       "options": [
         {
-          "price": 621343,
+          "price": 621411,
           "airline": "Trinity Airways",
           "flight_number": "TW 263",
           "depart_time": "10:10",
@@ -237,15 +260,15 @@
   },
   "status": "active",
   "summary": {
-    "current": 621343,
-    "current_date": "2026-11-28",
-    "prev": 623437,
+    "current": 621411,
+    "current_date": "2026-11-29",
+    "prev": 621343,
     "min": 621343,
     "max": 624681,
-    "avg": 623824,
-    "days": 6
+    "avg": 623479,
+    "days": 7
   },
-  "updated_at": "2026-11-28T20:07:14+09:00",
+  "updated_at": "2026-11-29T14:44:30+09:00",
   "google_flights_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpFEgoyMDI3LTA2LTI5Ih8KA0lDThIKMjAyNy0wNi0yORoDQ1RTKgJUVzIDMjYzKABACkgXagcIARIDSUNOcgcIARIDQ1RTGiQSCjIwMjctMDctMDUoAEAMSBdqBwgBEgNDVFNyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
   "next_check": null,
   "last_check": null,
