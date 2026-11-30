@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated_at": "2026-11-30T16:40:22+09:00",
+ "updated_at": "2026-11-30T17:01:24+09:00",
  "settings": {
   "max_searches_per_run": 4,
   "max_details_per_route": 8,
@@ -22,10 +22,10 @@
  },
  "runner": {
   "status": "ok",
-  "last_run_at": "2026-11-30T13:00:21+09:00",
+  "last_run_at": "2026-11-30T17:01:24+09:00",
   "next_run_at": null,
-  "message": null,
-  "searches": 8,
+  "message": "삿포로 2~10월 캘린더만",
+  "searches": 18,
   "max_searches": 4
  },
  "routes": [
@@ -128,26 +128,26 @@
    "summary": {
     "out": {
      "economy": {
-      "min": 22500,
-      "min_date": "2027-06-29",
+      "min": 10500,
+      "min_date": "2027-03-10",
       "hit": 0,
-      "avail": 1,
-      "checked": 1,
-      "fresh": 1
+      "avail": 107,
+      "checked": 273,
+      "fresh": 107
      }
     },
     "back": {
      "economy": {
-      "min": null,
-      "min_date": null,
+      "min": 10500,
+      "min_date": "2027-03-03",
       "hit": 0,
-      "avail": 0,
-      "checked": 1,
-      "fresh": 0
+      "avail": 118,
+      "checked": 273,
+      "fresh": 118
      }
     }
    },
-   "last_checked_at": "2026-11-30T08:15:37+09:00"
+   "last_checked_at": "2026-11-30T17:01:24+09:00"
   },
   {
    "id": "sel-tao-20270201",
