@@ -1,0 +1,32 @@
+{
+ "route": {
+  "id": "sel-fuk-20270201",
+  "name": "서울 → 후쿠오카",
+  "from": "SEL",
+  "to": "FUK",
+  "start": "2027-02-01",
+  "end": "2027-10-31",
+  "return_start": "2027-02-01",
+  "return_end": "2027-10-31",
+  "cabins": [
+   "economy"
+  ],
+  "target_miles": null,
+  "nonstop": false,
+  "adults": 1,
+  "active": true
+ },
+ "updated_at": null,
+ "directions": {
+  "out": {
+   "from": "SEL",
+   "to": "FUK",
+   "days": {}
+  },
+  "back": {
+   "from": "FUK",
+   "to": "SEL",
+   "days": {}
+  }
+ }
+}
