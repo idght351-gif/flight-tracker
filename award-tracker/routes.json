@@ -31,16 +31,16 @@
       "from": "SEL",
       "to": "TYO",
       "start": "2027-02-01",
-      "end": "2027-02-28",
+      "end": "2027-10-31",
       "return_start": "2027-02-01",
-      "return_end": "2027-02-28",
+      "return_end": "2027-10-31",
       "cabins": [
         "economy"
       ],
       "target_miles": null,
       "nonstop": false,
       "adults": 1,
-      "active": false
+      "active": true
     },
     {
       "id": "sel-osa-20270201",
