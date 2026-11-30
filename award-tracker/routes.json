@@ -5,9 +5,24 @@
     "max_details_per_route": 8,
     "detail_within_pct": 20,
     "search_open_months": false,
-    "search_cabins": ["economy"],
+    "search_cabins": [
+      "economy"
+    ],
     "skip_fresh_hours": 20,
-    "wait_seconds": { "click": [10, 20], "search": [30, 45], "between": [90, 150] }
+    "wait_seconds": {
+      "click": [
+        10,
+        20
+      ],
+      "search": [
+        30,
+        45
+      ],
+      "between": [
+        90,
+        150
+      ]
+    }
   },
   "routes": [
     {
@@ -19,7 +34,9 @@
       "end": "2027-02-28",
       "return_start": "2027-02-01",
       "return_end": "2027-02-28",
-      "cabins": ["economy"],
+      "cabins": [
+        "economy"
+      ],
       "target_miles": null,
       "nonstop": false,
       "adults": 1,
@@ -34,7 +51,9 @@
       "end": "2027-03-31",
       "return_start": "2027-02-01",
       "return_end": "2027-03-31",
-      "cabins": ["economy"],
+      "cabins": [
+        "economy"
+      ],
       "target_miles": null,
       "nonstop": false,
       "adults": 1,
@@ -49,7 +68,43 @@
       "end": "2027-06-29",
       "return_start": "2027-07-05",
       "return_end": "2027-07-05",
-      "cabins": ["economy"],
+      "cabins": [
+        "economy"
+      ],
+      "target_miles": null,
+      "nonstop": false,
+      "adults": 1,
+      "active": true
+    },
+    {
+      "id": "sel-tao-20270201",
+      "name": "서울 → 칭다오",
+      "from": "SEL",
+      "to": "TAO",
+      "start": "2027-02-01",
+      "end": "2027-06-30",
+      "return_start": "2027-02-01",
+      "return_end": "2027-06-30",
+      "cabins": [
+        "economy"
+      ],
+      "target_miles": null,
+      "nonstop": false,
+      "adults": 1,
+      "active": true
+    },
+    {
+      "id": "sel-tao-20270701",
+      "name": "서울 → 칭다오",
+      "from": "SEL",
+      "to": "TAO",
+      "start": "2027-07-01",
+      "end": "2027-11-30",
+      "return_start": "2027-07-01",
+      "return_end": "2027-11-30",
+      "cabins": [
+        "economy"
+      ],
       "target_miles": null,
       "nonstop": false,
       "adults": 1,
