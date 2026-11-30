@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated_at": "2026-11-30T23:18:09+09:00",
+ "updated_at": "2026-12-01T06:53:26+09:00",
  "settings": {
   "max_searches_per_run": 4,
   "max_details_per_route": 8,
@@ -22,10 +22,10 @@
  },
  "runner": {
   "status": "ok",
-  "last_run_at": "2026-11-30T23:18:09+09:00",
+  "last_run_at": "2026-12-01T06:53:26+09:00",
   "next_run_at": null,
   "message": null,
-  "searches": 10,
+  "searches": 3,
   "max_searches": 4
  },
  "routes": [
@@ -101,13 +101,13 @@
       "min": 6000,
       "min_date": "2027-02-15",
       "hit": 0,
-      "avail": 143,
+      "avail": 142,
       "checked": 273,
-      "fresh": 109
+      "fresh": 108
      }
     }
    },
-   "last_checked_at": "2026-11-30T13:00:17+09:00"
+   "last_checked_at": "2026-12-01T06:53:23+09:00"
   },
   {
    "id": "sel-cts-20270629",
