@@ -59,6 +59,15 @@
    "started_at": "2026-11-30T11:58:27+09:00",
    "finished_at": "2026-11-30T12:13:32+09:00",
    "message": null
+  },
+  {
+   "route_id": "sel-osa-20270201",
+   "direction": "out",
+   "date": "2027-06-10",
+   "id": "sel-osa-20270201-out-2027-06-10-1796009576426",
+   "label": "SEL→OSA 6/10(목)",
+   "requested_at": "2026-11-30T12:32:56+09:00",
+   "status": "pending"
   }
  ]
 }
