@@ -16,7 +16,7 @@
   "adults": 1,
   "active": true
  },
- "updated_at": "2026-11-29T21:56:27+09:00",
+ "updated_at": "2026-11-30T09:29:39+09:00",
  "directions": {
   "out": {
    "from": "SEL",
@@ -2572,26 +2572,9 @@
     },
     "2027-03-01": {
      "economy": {
-      "miles": 6000,
-      "checked_at": "2026-11-24T22:09:12+09:00",
-      "source": "detail",
-      "first_seen": "2026-11-24T22:08:12+09:00",
-      "tax": {
-       "amount": 43,
-       "currency": "USD"
-      },
-      "seats": "2+",
-      "flights": [
-       {
-        "from": "KIX",
-        "to": "GMP",
-        "dep": "11:05",
-        "arr": "13:05",
-        "stops": 0,
-        "miles": 6000
-       }
-      ],
-      "detail_checked_at": "2026-11-24T22:09:12+09:00"
+      "miles": null,
+      "checked_at": "2026-11-30T09:29:39+09:00",
+      "source": "calendar"
      }
     },
     "2027-03-02": {
