@@ -16,7 +16,7 @@
   "adults": 1,
   "active": true
  },
- "updated_at": "2026-11-30T09:29:39+09:00",
+ "updated_at": "2026-11-30T12:13:20+09:00",
  "directions": {
   "out": {
    "from": "SEL",
@@ -3388,25 +3388,73 @@
     "2027-09-15": {
      "economy": {
       "miles": 6000,
-      "checked_at": "2026-11-30T10:40:49+09:00",
-      "source": "calendar",
-      "first_seen": "2026-11-30T10:40:49+09:00"
+      "checked_at": "2026-11-30T12:05:06+09:00",
+      "source": "detail",
+      "first_seen": "2026-11-30T10:40:49+09:00",
+      "tax": {
+       "amount": 18,
+       "currency": "USD"
+      },
+      "seats": "2+",
+      "flights": [
+       {
+        "from": "GMP",
+        "to": "KIX",
+        "dep": "09:15",
+        "arr": "10:55",
+        "stops": 0,
+        "miles": 6000
+       }
+      ],
+      "detail_checked_at": "2026-11-30T12:05:06+09:00"
      }
     },
     "2027-09-16": {
      "economy": {
       "miles": 6000,
-      "checked_at": "2026-11-30T10:40:49+09:00",
-      "source": "calendar",
-      "first_seen": "2026-11-30T10:40:49+09:00"
+      "checked_at": "2026-11-30T12:05:55+09:00",
+      "source": "detail",
+      "first_seen": "2026-11-30T10:40:49+09:00",
+      "tax": {
+       "amount": 18,
+       "currency": "USD"
+      },
+      "seats": "2+",
+      "flights": [
+       {
+        "from": "GMP",
+        "to": "KIX",
+        "dep": "09:15",
+        "arr": "10:55",
+        "stops": 0,
+        "miles": 6000
+       }
+      ],
+      "detail_checked_at": "2026-11-30T12:05:55+09:00"
      }
     },
     "2027-09-17": {
      "economy": {
       "miles": 6000,
-      "checked_at": "2026-11-30T10:40:49+09:00",
-      "source": "calendar",
-      "first_seen": "2026-11-30T10:40:49+09:00"
+      "checked_at": "2026-11-30T12:06:43+09:00",
+      "source": "detail",
+      "first_seen": "2026-11-30T10:40:49+09:00",
+      "tax": {
+       "amount": 18,
+       "currency": "USD"
+      },
+      "seats": "2+",
+      "flights": [
+       {
+        "from": "GMP",
+        "to": "KIX",
+        "dep": "09:15",
+        "arr": "10:55",
+        "stops": 0,
+        "miles": 6000
+       }
+      ],
+      "detail_checked_at": "2026-11-30T12:06:43+09:00"
      }
     },
     "2027-09-18": {
@@ -6696,9 +6744,57 @@
     "2027-09-20": {
      "economy": {
       "miles": 6000,
-      "checked_at": "2026-11-30T10:49:54+09:00",
-      "source": "calendar",
-      "first_seen": "2026-11-30T10:49:54+09:00"
+      "checked_at": "2026-11-30T12:13:20+09:00",
+      "source": "detail",
+      "first_seen": "2026-11-30T10:49:54+09:00",
+      "tax": {
+       "amount": 38,
+       "currency": "USD"
+      },
+      "seats": "2+",
+      "flights": [
+       {
+        "from": "KIX",
+        "to": "ICN",
+        "dep": "09:30",
+        "arr": "11:35",
+        "stops": 0,
+        "miles": 6500
+       },
+       {
+        "from": "UKB",
+        "to": "ICN",
+        "dep": "11:55",
+        "arr": "13:45",
+        "stops": 0,
+        "miles": 6000
+       },
+       {
+        "from": "KIX",
+        "to": "ICN",
+        "dep": "18:15",
+        "arr": "20:05",
+        "stops": 0,
+        "miles": 6500
+       },
+       {
+        "from": "UKB",
+        "to": "ICN",
+        "dep": "18:55",
+        "arr": "20:50",
+        "stops": 0,
+        "miles": 6000
+       },
+       {
+        "from": "KIX",
+        "to": "GMP",
+        "dep": "20:30",
+        "arr": "22:25",
+        "stops": 0,
+        "miles": 6000
+       }
+      ],
+      "detail_checked_at": "2026-11-30T12:13:20+09:00"
      }
     },
     "2027-09-21": {
