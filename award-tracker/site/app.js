@@ -8,21 +8,30 @@ const DOW = ["일", "월", "화", "수", "목", "금", "토"];
 const CABIN = { economy: "이코노미", business: "비즈니스" };
 const CABIN_ORDER = ["economy"]; // 비즈니스는 2026-11-24 부터 조회 · 표시하지 않음
 
-// ------------------------------------------------------------ 한일 노선 목록
-// 서울 SEL(인천·김포) · 도쿄 TYO(나리타·하네다) · 오사카 OSA(간사이·이타미·고베)는 도시 코드로 공항을 한꺼번에 검색해요.
-// 대한항공, 그리고 12/17부터 대한항공 편명으로 바뀌는 (구)아시아나 기준이에요. 시즌·감편으로 바뀔 수 있어요.
+// ------------------------------------------------------------ 한일 · 한중 노선 목록
+// 서울 SEL(인천·김포) · 도쿄 TYO(나리타·하네다) · 오사카 OSA(간사이·이타미·고베) · 베이징 BJS(서우두·다싱) · 상하이 SHA(푸둥·훙차오)는
+// 도시 코드로 공항을 한꺼번에 검색해요. 대한항공, 그리고 대한항공 편명으로 바뀌는 (구)아시아나 기준이에요. 시즌·감편으로 바뀔 수 있어요.
 const AIRPORT = {
   SEL: "서울", TYO: "도쿄", OSA: "오사카·고베",
   ICN: "인천", GMP: "김포", PUS: "부산",
   NRT: "도쿄 나리타", HND: "도쿄 하네다", KIX: "오사카 간사이", ITM: "오사카 이타미", UKB: "고베", NGO: "나고야", FUK: "후쿠오카",
   CTS: "삿포로", OKA: "오키나와", KOJ: "가고시마", KMJ: "구마모토", NGS: "나가사키", OIT: "오이타",
   KMQ: "고마쓰", KIJ: "니가타", SDJ: "센다이", OKJ: "오카야마", AOJ: "아오모리", HIJ: "히로시마",
+  BJS: "베이징", SHA: "상하이", PEK: "베이징 서우두", PKX: "베이징 다싱", PVG: "상하이 푸둥",
+  CAN: "광저우", SZX: "선전", TAO: "칭다오", SHE: "선양", DLC: "다롄", TSN: "톈진", XMN: "샤먼", WUH: "우한",
+  YNJ: "옌지", CGQ: "창춘", HRB: "하얼빈", XIY: "시안", CTU: "청두", CKG: "충칭", HGH: "항저우", NKG: "난징",
+  KMG: "쿤밍", WEH: "웨이하이", YNT: "옌타이", SYX: "싼야", CSX: "창사",
 };
 const CATALOG = {
-  SEL: ["TYO", "OSA", "NGO", "FUK", "CTS", "OKA", "KOJ", "KMJ", "NGS", "OIT", "KMQ", "KIJ", "SDJ", "OKJ", "AOJ", "HIJ"],
-  PUS: ["TYO", "OSA", "FUK", "CTS"],
+  SEL: ["TYO", "OSA", "NGO", "FUK", "CTS", "OKA", "KOJ", "KMJ", "NGS", "OIT", "KMQ", "KIJ", "SDJ", "OKJ", "AOJ", "HIJ",
+    "BJS", "SHA", "CAN", "SZX", "TAO", "SHE", "DLC", "TSN", "XMN", "WUH", "YNJ", "CGQ", "HRB", "XIY", "CTU", "CKG",
+    "HGH", "NKG", "KMG", "WEH", "YNT", "SYX", "CSX"],
+  PUS: ["TYO", "OSA", "FUK", "CTS", "BJS", "SHA", "TAO"],
 };
-const SEASONAL = new Set(["SEL-NGS", "SEL-OIT", "SEL-KIJ", "SEL-OKJ", "SEL-AOJ", "SEL-HIJ", "PUS-OSA", "PUS-FUK", "PUS-CTS"]);
+const CHINA = new Set(["BJS", "SHA", "CAN", "SZX", "TAO", "SHE", "DLC", "TSN", "XMN", "WUH", "YNJ", "CGQ", "HRB", "XIY", "CTU", "CKG",
+  "HGH", "NKG", "KMG", "WEH", "YNT", "SYX", "CSX"]);
+const SEASONAL = new Set(["SEL-NGS", "SEL-OIT", "SEL-KIJ", "SEL-OKJ", "SEL-AOJ", "SEL-HIJ", "PUS-OSA", "PUS-FUK", "PUS-CTS",
+  "SEL-KMG", "SEL-SYX", "SEL-CSX", "PUS-BJS", "PUS-SHA", "PUS-TAO"]);
 const cityName = (code) => AIRPORT[code] || code;
 const routeTitle = (from, to) => `${cityName(from)} → ${cityName(to)}`;
 const inCatalog = (k, j) => !!(CATALOG[k] && CATALOG[k].includes(j));
@@ -633,12 +642,13 @@ function repoInfo() {
 }
 
 function pairOptions(sel) {
-  const groups = { SEL: "서울(인천·김포) 출발 · 도착", PUS: "부산 출발 · 도착" };
-  return Object.entries(CATALOG).map(([k, list]) => `
-    <optgroup label="${groups[k]}">${list.map((j) => {
+  const groups = { SEL: "서울(인천·김포)", PUS: "부산" };
+  return Object.entries(CATALOG).flatMap(([k, list]) => [["일본", list.filter((j) => !CHINA.has(j))], ["중국", list.filter((j) => CHINA.has(j))]]
+    .filter(([, l]) => l.length).map(([country, l]) => `
+    <optgroup label="${groups[k]} ↔ ${country}">${l.map((j) => {
       const v = `${k}-${j}`;
       return `<option value="${v}"${v === sel ? " selected" : ""}>${cityName(k)} ↔ ${cityName(j)}${SEASONAL.has(v) ? " (운항 확인 필요)" : ""}</option>`;
-    }).join("")}</optgroup>`).join("") + `<option value="custom"${sel === "custom" ? " selected" : ""}>직접 입력</option>`;
+    }).join("")}</optgroup>`)).join("") + `<option value="custom"${sel === "custom" ? " selected" : ""}>직접 입력</option>`;
 }
 
 async function renderEdit(id) {
@@ -674,12 +684,12 @@ async function renderAdd(edit) {
     <a class="back" href="${edit ? `#r/${esc(encodeURIComponent(edit.id))}` : "#"}">‹ 달력</a>
     <section class="card">
       <h3 class="section-title">${edit ? "추적 조건 바꾸기" : "노선 추가하기"}</h3>
-      <p class="muted small" style="margin-top:-6px">입력하면 아래에 routes.json 에 넣을 내용이 만들어져요. 서울 · 도쿄 · 오사카는 도시 코드(SEL · TYO · OSA)로 모든 공항을 함께 검색하고, 1인 기준이에요.</p>
+      <p class="muted small" style="margin-top:-6px">입력하면 아래에 routes.json 에 넣을 내용이 만들어져요. 서울 · 도쿄 · 오사카 · 베이징 · 상하이는 도시 코드(SEL · TYO · OSA · BJS · SHA)로 모든 공항을 함께 검색하고, 1인 기준이에요.</p>
       <form id="f" class="form" onsubmit="return false">
         <label class="full">노선<select name="pair">${pairOptions(pair)}</select></label>
         <div class="full seg" id="dirseg" role="group" aria-label="방향">
-          <button type="button" data-dir="kr">한국 → 일본</button>
-          <button type="button" data-dir="jp">일본 → 한국</button>
+          <button type="button" data-dir="kr">한국 출발</button>
+          <button type="button" data-dir="jp">한국 도착</button>
         </div>
         <label class="custom">출발 (공항·도시 코드)<input name="from" maxlength="3" value="${esc(pair === "custom" ? e.from : "")}" placeholder="SEL"></label>
         <label class="custom">도착 (공항·도시 코드)<input name="to" maxlength="3" value="${esc(pair === "custom" ? e.to : "")}" placeholder="TYO"></label>

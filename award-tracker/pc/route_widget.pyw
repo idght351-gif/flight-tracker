@@ -1,6 +1,6 @@
 """마일 좌석 조회 노선 위젯 (PC 용).
 
-한국 출발 도시 · 일본 도시 · 검색 기간(년월 ~ 년월)을 고르면 routes.json 에 왕복 노선을 넣고
+한국 출발 도시 · 일본/중국 도시 · 검색 기간(년월 ~ 년월)을 고르면 routes.json 에 왕복 노선을 넣고
 GitHub 에 올려요. "지금 조회 시작" 은 바탕화면 버튼(award-search.cmd)과 같아요.
 실행: award-tracker/pc/route-widget.cmd 더블클릭 (또는 pythonw route_widget.pyw)
 """
@@ -23,12 +23,18 @@ CITY = {
     "TYO": "도쿄 (나리타·하네다)", "OSA": "오사카·고베 (간사이·이타미·고베)", "NGO": "나고야", "FUK": "후쿠오카",
     "CTS": "삿포로", "OKA": "오키나와", "KOJ": "가고시마", "KMJ": "구마모토", "NGS": "나가사키", "OIT": "오이타",
     "KMQ": "고마쓰", "KIJ": "니가타", "SDJ": "센다이", "OKJ": "오카야마", "AOJ": "아오모리", "HIJ": "히로시마",
+    "BJS": "베이징 (서우두·다싱)", "SHA": "상하이 (푸둥·훙차오)", "CAN": "광저우", "SZX": "선전", "TAO": "칭다오", "SHE": "선양",
+    "DLC": "다롄", "TSN": "톈진", "XMN": "샤먼", "WUH": "우한", "YNJ": "옌지", "CGQ": "창춘", "HRB": "하얼빈", "XIY": "시안",
+    "CTU": "청두", "CKG": "충칭", "HGH": "항저우", "NKG": "난징", "KMG": "쿤밍", "WEH": "웨이하이", "YNT": "옌타이",
+    "SYX": "싼야", "CSX": "창사",
 }
 CATALOG = {  # site/app.js 의 CATALOG 와 같음
-    "SEL": ["TYO", "OSA", "NGO", "FUK", "CTS", "OKA", "KOJ", "KMJ", "NGS", "OIT", "KMQ", "KIJ", "SDJ", "OKJ", "AOJ", "HIJ"],
-    "PUS": ["TYO", "OSA", "FUK", "CTS"],
+    "SEL": ["TYO", "OSA", "NGO", "FUK", "CTS", "OKA", "KOJ", "KMJ", "NGS", "OIT", "KMQ", "KIJ", "SDJ", "OKJ", "AOJ", "HIJ",
+            "BJS", "SHA", "CAN", "SZX", "TAO", "SHE", "DLC", "TSN", "XMN", "WUH", "YNJ", "CGQ", "HRB", "XIY", "CTU", "CKG",
+            "HGH", "NKG", "KMG", "WEH", "YNT", "SYX", "CSX"],
+    "PUS": ["TYO", "OSA", "FUK", "CTS", "BJS", "SHA", "TAO"],
 }
-SHORT = {"SEL": "서울", "PUS": "부산", "TYO": "도쿄", "OSA": "오사카·고베"}
+SHORT = {"SEL": "서울", "PUS": "부산", "TYO": "도쿄", "OSA": "오사카·고베", "BJS": "베이징", "SHA": "상하이"}
 
 
 def months_between(a: tuple, b: tuple) -> int:
@@ -132,7 +138,7 @@ def main():
     kor.current(0)
     kor.grid(row=0, column=1, columnspan=4, sticky="w", **pad)
 
-    ttk.Label(frm, text="일본 출발 (도착 도시)").grid(row=1, column=0, sticky="w", **pad)
+    ttk.Label(frm, text="일본 · 중국 (도착 도시)").grid(row=1, column=0, sticky="w", **pad)
     jpn = ttk.Combobox(frm, state="readonly", width=34)
     jpn.grid(row=1, column=1, columnspan=4, sticky="w", **pad)
 
