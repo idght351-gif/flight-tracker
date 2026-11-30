@@ -64,10 +64,10 @@
       "name": "서울 → 삿포로",
       "from": "SEL",
       "to": "CTS",
-      "start": "2027-06-29",
-      "end": "2027-06-29",
-      "return_start": "2027-07-05",
-      "return_end": "2027-07-05",
+      "start": "2027-02-01",
+      "end": "2027-10-31",
+      "return_start": "2027-02-01",
+      "return_end": "2027-10-31",
       "cabins": [
         "economy"
       ],
