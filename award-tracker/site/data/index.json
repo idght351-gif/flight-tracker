@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated_at": "2026-11-30T09:29:42+09:00",
+ "updated_at": "2026-11-30T10:29:25+09:00",
  "settings": {
   "max_searches_per_run": 4,
   "max_details_per_route": 8,
@@ -22,10 +22,10 @@
  },
  "runner": {
   "status": "ok",
-  "last_run_at": "2026-11-30T09:29:42+09:00",
+  "last_run_at": "2026-11-30T10:29:25+09:00",
   "next_run_at": null,
-  "message": null,
-  "searches": 2,
+  "message": "칭다오 캘린더만 (TAO→SEL 10월은 렉으로 비어 다음에)",
+  "searches": 18,
   "max_searches": 4
  },
  "routes": [
@@ -148,6 +148,86 @@
     }
    },
    "last_checked_at": "2026-11-30T08:15:37+09:00"
+  },
+  {
+   "id": "sel-tao-20270201",
+   "name": "서울 → 칭다오",
+   "from": "SEL",
+   "to": "TAO",
+   "start": "2027-02-01",
+   "end": "2027-06-30",
+   "return_start": "2027-02-01",
+   "return_end": "2027-06-30",
+   "cabins": [
+    "economy"
+   ],
+   "target_miles": null,
+   "nonstop": false,
+   "adults": 1,
+   "active": true,
+   "summary": {
+    "out": {
+     "economy": {
+      "min": 5000,
+      "min_date": "2027-02-01",
+      "hit": 0,
+      "avail": 131,
+      "checked": 150,
+      "fresh": 131
+     }
+    },
+    "back": {
+     "economy": {
+      "min": 5000,
+      "min_date": "2027-02-01",
+      "hit": 0,
+      "avail": 127,
+      "checked": 150,
+      "fresh": 127
+     }
+    }
+   },
+   "last_checked_at": "2026-11-30T10:25:39+09:00"
+  },
+  {
+   "id": "sel-tao-20270701",
+   "name": "서울 → 칭다오",
+   "from": "SEL",
+   "to": "TAO",
+   "start": "2027-07-01",
+   "end": "2027-11-30",
+   "return_start": "2027-07-01",
+   "return_end": "2027-11-30",
+   "cabins": [
+    "economy"
+   ],
+   "target_miles": null,
+   "nonstop": false,
+   "adults": 1,
+   "active": true,
+   "summary": {
+    "out": {
+     "economy": {
+      "min": 5000,
+      "min_date": "2027-07-01",
+      "hit": 0,
+      "avail": 99,
+      "checked": 123,
+      "fresh": 99
+     }
+    },
+    "back": {
+     "economy": {
+      "min": 5000,
+      "min_date": "2027-07-01",
+      "hit": 0,
+      "avail": 92,
+      "checked": 92,
+      "fresh": 92
+     }
+    }
+   },
+   "last_checked_at": "2026-11-30T10:28:03+09:00"
   }
  ]
 }
