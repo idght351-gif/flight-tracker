@@ -115,7 +115,8 @@
    "id": "sel-fuk-20270201-out-2027-10-07-1796046442657",
    "label": "SEL→FUK 10/7(목)",
    "requested_at": "2026-11-30T22:47:22+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-11-30T22:51:04+09:00"
   },
   {
    "route_id": "sel-fuk-20270201",
@@ -124,7 +125,8 @@
    "id": "sel-fuk-20270201-back-2027-07-20-1796046486479",
    "label": "FUK→SEL 7/20(화)",
    "requested_at": "2026-11-30T22:48:06+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-11-30T22:51:04+09:00"
   },
   {
    "route_id": "sel-fuk-20270201",
@@ -133,7 +135,8 @@
    "id": "sel-fuk-20270201-back-2027-07-11-1796046491809",
    "label": "FUK→SEL 7/11(일)",
    "requested_at": "2026-11-30T22:48:11+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-11-30T22:51:04+09:00"
   },
   {
    "route_id": "sel-fuk-20270201",
@@ -142,7 +145,8 @@
    "id": "sel-fuk-20270201-back-2027-09-20-1796046505132",
    "label": "FUK→SEL 9/20(월)",
    "requested_at": "2026-11-30T22:48:25+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-11-30T22:51:04+09:00"
   },
   {
    "route_id": "sel-fuk-20270201",
@@ -151,7 +155,8 @@
    "id": "sel-fuk-20270201-back-2027-10-31-1796046531330",
    "label": "FUK→SEL 10/31(일)",
    "requested_at": "2026-11-30T22:48:51+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-11-30T22:51:04+09:00"
   },
   {
    "route_id": "sel-fuk-20270201",
@@ -160,7 +165,8 @@
    "id": "sel-fuk-20270201-out-2027-10-29-1796046543004",
    "label": "SEL→FUK 10/29(금)",
    "requested_at": "2026-11-30T22:49:03+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-11-30T22:51:04+09:00"
   }
  ]
 }
