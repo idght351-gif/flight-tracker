@@ -102,10 +102,10 @@ class SyncAndPlan(Base):
         self.assertEqual((e["miles"], e["source"]), (21500, "detail"))
 
     def test_route_max_months(self):
-        self.write_routes([{**ROUTE, "start": "2027-02-01", "end": "2027-10-01"}])
+        self.write_routes([{**ROUTE, "start": "2027-02-01", "end": "2028-02-01"}])
         with self.assertRaises(award.AwardError):
             award.sync(self.P)
-        self.write_routes([{**ROUTE, "start": "2027-02-01", "end": "2027-09-30", "return_start": "2027-02-01", "return_end": "2027-09-30"}])
+        self.write_routes([{**ROUTE, "start": "2027-02-01", "end": "2028-01-31", "return_start": "2027-02-01", "return_end": "2028-01-31"}])
         award.sync(self.P)
 
     def test_skip_fresh_and_pending_details(self):

@@ -48,9 +48,9 @@
       "from": "SEL",
       "to": "OSA",
       "start": "2027-02-01",
-      "end": "2027-03-31",
+      "end": "2027-10-31",
       "return_start": "2027-02-01",
-      "return_end": "2027-03-31",
+      "return_end": "2027-10-31",
       "cabins": [
         "economy"
       ],
@@ -82,43 +82,9 @@
       "from": "SEL",
       "to": "TAO",
       "start": "2027-02-01",
-      "end": "2027-06-30",
-      "return_start": "2027-02-01",
-      "return_end": "2027-06-30",
-      "cabins": [
-        "economy"
-      ],
-      "target_miles": null,
-      "nonstop": false,
-      "adults": 1,
-      "active": true
-    },
-    {
-      "id": "sel-tao-20270701",
-      "name": "서울 → 칭다오",
-      "from": "SEL",
-      "to": "TAO",
-      "start": "2027-07-01",
       "end": "2027-11-30",
-      "return_start": "2027-07-01",
+      "return_start": "2027-02-01",
       "return_end": "2027-11-30",
-      "cabins": [
-        "economy"
-      ],
-      "target_miles": null,
-      "nonstop": false,
-      "adults": 1,
-      "active": true
-    },
-    {
-      "id": "sel-osa-20270401",
-      "name": "서울 → 오사카·고베",
-      "from": "SEL",
-      "to": "OSA",
-      "start": "2027-04-01",
-      "end": "2027-10-31",
-      "return_start": "2027-04-01",
-      "return_end": "2027-10-31",
       "cabins": [
         "economy"
       ],

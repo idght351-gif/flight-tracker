@@ -15,7 +15,7 @@ PC = Path(__file__).resolve().parent
 TRACKER = PC.parent
 REPO = TRACKER.parent
 ROUTES = TRACKER / "routes.json"
-MAX_MONTHS = 8          # tools/award.py · site/app.js 와 같은 값
+MAX_MONTHS = 12         # tools/award.py · site/app.js 와 같은 값
 BOOKABLE_DAYS = 355
 
 CITY = {
@@ -43,7 +43,7 @@ def build_route(kor: str, jpn: str, start: tuple, end: tuple, today: date | None
     if n < 1:
         errors.append("끝 달이 시작 달보다 빨라요.")
     elif n > MAX_MONTHS:
-        errors.append(f"검색 기간이 {n}개월이에요. 한 번에 최대 {MAX_MONTHS}개월(예: 2월~9월)까지 정할 수 있어요.")
+        errors.append(f"검색 기간이 {n}개월이에요. 한 번에 최대 {MAX_MONTHS}개월까지 정할 수 있어요.")
     s = date(start[0], start[1], 1)
     e = date(end[0], end[1], calendar.monthrange(end[0], end[1])[1])
     if e < today:

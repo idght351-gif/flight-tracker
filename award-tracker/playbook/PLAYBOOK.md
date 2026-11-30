@@ -90,7 +90,7 @@
   - 방향만 반대면(예: SEL→TYO 다음 TYO→SEL): From · To 사이 **⇄ 버튼**("Swap departure and arrival airports") 누르기 → click → From "Tokyo TYO" · To "Seoul SEL" 확인. 다른 도시면 2-3 · 2-4 처럼 다시 입력.
   - **날짜 비우기**: "Departure date" 칸(예: "Feb 15") 누르기 → click → 달력 창 오른쪽 아래 **"Clear dates"** → click → `Escape` 키로 달력 창 닫기 ("Confirm" 은 누르지 않음) → click → 날짜 칸 글자가 "Departure date" 로 돌아옴.
   - 그다음 2-7 "Search flights" 부터.
-- **어느 달을 보나**: 앱(`routes.json`)에서 노선마다 정한 **기간 안의 달만** 검색해요 (`settings.search_open_months: false`). 한 방향 기간은 최대 8개월(예: 2월~9월)이고, 넘으면 `start` 가 오류로 알려 줘요 (2026-11-24 사용자 지시).
+- **어느 달을 보나**: 앱(`routes.json`)에서 노선마다 정한 **기간 안의 달만** 검색해요 (`settings.search_open_months: false`). 한 방향 기간은 최대 12개월이고 (2026-11-30 8→12개월), 넘으면 `start` 가 오류로 알려 줘요 (2026-11-24 사용자 지시).
 - **같은 노선 · 같은 방향의 다음 달은 2-8 부터만**: 캘린더 화면에서 달 띠의 그 달 칸만 누르면 돼요 (다시 검색하지 않음). 이때 기다림은 `wait search` 만, `wait between` 은 방향 · 노선이 바뀌어 새로 검색할 때만 해요.
 - **아직 안 열린 달**: 달 띠에서 그 달이 "-" 이고 날짜 칸이 모두 비어 있으면 **save 하지 않고** 건너뛰어요 (좌석 없음으로 기록하지 않음). 달 띠에 그 달이 안 보이면 "›" 로 넘겨 보고, 그래도 없으면 건너뛰어요.
 - 상세 확인을 하러 편 목록에 들어갔다가 "← Back" 하면 검색 칸으로 가니까, **그 달의 상세 확인은 그 달 캘린더를 다 읽고 save 한 뒤에** 하고, 다음 달은 다시 검색(→ 2-7 → 2-8)해요.
