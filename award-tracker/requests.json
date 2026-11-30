@@ -187,7 +187,8 @@
    "id": "sel-osa-20270201-back-2027-05-09-1796074817227",
    "label": "OSA→SEL 5/9(일)",
    "requested_at": "2026-12-01T06:40:17+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-12-01T06:43:24+09:00"
   },
   {
    "route_id": "sel-osa-20270201",
@@ -196,7 +197,8 @@
    "id": "sel-osa-20270201-out-2027-07-15-1796074883480",
    "label": "SEL→OSA 7/15(목)",
    "requested_at": "2026-12-01T06:41:23+09:00",
-   "status": "pending"
+   "status": "running",
+   "started_at": "2026-12-01T06:43:24+09:00"
   }
  ]
 }
