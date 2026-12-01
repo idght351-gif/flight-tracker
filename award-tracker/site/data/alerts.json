@@ -1,12 +1,12 @@
 {
- "run_id": "2026-12-01T12:55:56+09:00",
+ "run_id": "2026-12-01T13:41:49+09:00",
  "status": "ok",
- "started_at": "2026-12-01T12:55:56+09:00",
- "finished_at": "2026-12-01T13:10:53+09:00",
+ "started_at": "2026-12-01T13:41:49+09:00",
+ "finished_at": "2026-12-01T13:46:34+09:00",
  "message": null,
- "searches": 6,
+ "searches": 2,
  "details": {
-  "sel-tao-20270201": 4
+  "sel-tao-20270201": 1
  },
  "alerts": [],
  "mode": "refresh"
