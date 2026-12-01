@@ -211,8 +211,10 @@
    "id": "sel-tao-20270201-back-2027-05-04-1796097202240",
    "label": "TAO→SEL 5/4(화)",
    "requested_at": "2026-12-01T12:53:22+09:00",
-   "status": "running",
-   "started_at": "2026-12-01T12:55:39+09:00"
+   "status": "done",
+   "started_at": "2026-12-01T12:55:39+09:00",
+   "finished_at": "2026-12-01T13:11:05+09:00",
+   "message": null
   },
   {
    "route_id": "sel-tao-20270201",
@@ -221,8 +223,10 @@
    "id": "sel-tao-20270201-back-2027-05-05-1796097203979",
    "label": "TAO→SEL 5/5(수)",
    "requested_at": "2026-12-01T12:53:23+09:00",
-   "status": "running",
-   "started_at": "2026-12-01T12:55:39+09:00"
+   "status": "done",
+   "started_at": "2026-12-01T12:55:39+09:00",
+   "finished_at": "2026-12-01T13:11:05+09:00",
+   "message": null
   },
   {
    "route_id": "sel-tao-20270201",
@@ -231,8 +235,10 @@
    "id": "sel-tao-20270201-out-2027-05-01-1796097213935",
    "label": "SEL→TAO 5/1(토)",
    "requested_at": "2026-12-01T12:53:33+09:00",
-   "status": "running",
-   "started_at": "2026-12-01T12:55:39+09:00"
+   "status": "done",
+   "started_at": "2026-12-01T12:55:39+09:00",
+   "finished_at": "2026-12-01T13:11:05+09:00",
+   "message": null
   },
   {
    "route_id": "sel-tao-20270201",
@@ -241,8 +247,10 @@
    "id": "sel-tao-20270201-out-2027-05-02-1796097218214",
    "label": "SEL→TAO 5/2(일)",
    "requested_at": "2026-12-01T12:53:38+09:00",
-   "status": "running",
-   "started_at": "2026-12-01T12:55:39+09:00"
+   "status": "done",
+   "started_at": "2026-12-01T12:55:39+09:00",
+   "finished_at": "2026-12-01T13:11:05+09:00",
+   "message": null
   }
  ]
 }
