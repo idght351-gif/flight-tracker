@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated_at": "2026-12-01T06:53:26+09:00",
+ "updated_at": "2026-12-01T13:10:53+09:00",
  "settings": {
   "max_searches_per_run": 4,
   "max_details_per_route": 8,
@@ -22,10 +22,10 @@
  },
  "runner": {
   "status": "ok",
-  "last_run_at": "2026-12-01T06:53:26+09:00",
+  "last_run_at": "2026-12-01T13:10:53+09:00",
   "next_run_at": null,
   "message": null,
-  "searches": 3,
+  "searches": 6,
   "max_searches": 4
  },
  "routes": [
@@ -187,7 +187,7 @@
      }
     }
    },
-   "last_checked_at": "2026-11-30T10:25:39+09:00"
+   "last_checked_at": "2026-12-01T13:10:51+09:00"
   },
   {
    "id": "sel-fuk-20270201",
