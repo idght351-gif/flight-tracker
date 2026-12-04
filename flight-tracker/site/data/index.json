@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T07:22:46+09:00",
+  "updated_at": "2026-12-05T07:23:41+09:00",
   "routes": [
     {
       "id": "icn-cts-20270629",
@@ -115,6 +115,37 @@
         "2026-11-25",
         "2026-11-26"
       ]
+    },
+    {
+      "id": "kix-sel,cjj-20270210",
+      "name": "오사카 → 서울 · 청주",
+      "from": "KIX",
+      "to": "SEL,CJJ",
+      "date": "2027-02-10",
+      "return_date": null,
+      "legs": null,
+      "flex": null,
+      "alert_below": null,
+      "status": "active",
+      "cost": 1,
+      "last_checked_at": "2026-12-05T07:23:41+09:00",
+      "summary": {
+        "current": 245258,
+        "current_date": "2026-12-05",
+        "prev": null,
+        "min": 245258,
+        "max": 245258,
+        "avg": 245258,
+        "days": 1
+      },
+      "next_check": null,
+      "last_check": null,
+      "spark": [
+        245258
+      ],
+      "spark_dates": [
+        "2026-12-05"
+      ]
     }
   ],
   "quota": {
@@ -127,7 +158,7 @@
     "plan_renewal_date": "2026-12-23",
     "account_rate_limit_per_hour": 250,
     "daily_usage": 0,
-    "checked_at": "2026-12-05T07:22:46+09:00"
+    "checked_at": "2026-12-05T07:23:41+09:00"
   },
   "schedule_kst": [],
   "last_scheduled_date": "2026-11-26"
