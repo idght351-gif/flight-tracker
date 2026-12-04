@@ -53,6 +53,21 @@
       "max_stops": 0,
       "alert_below": null,
       "active": false
+    },
+    {
+      "id": "kix-sel,cjj-20270210",
+      "name": "오사카 → 서울 · 청주",
+      "from": "KIX",
+      "to": "SEL,CJJ",
+      "date": "2027-02-10",
+      "return_date": null,
+      "depart_after": "14:00",
+      "depart_before": "24:00",
+      "adults": 1,
+      "travel_class": "economy",
+      "max_stops": 0,
+      "alert_below": null,
+      "active": true
     }
   ]
 }
