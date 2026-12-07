@@ -28,10 +28,25 @@
       "duration_min": 120,
       "dep_airport": "KIX",
       "arr_airport": "GMP",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/MM.png"
+    },
+    {
+      "date": "2026-12-07",
+      "checked_at": "2026-12-07T18:56:32+09:00",
+      "price": 266504,
+      "error": null,
+      "airline": "피치항공",
+      "flight_number": "MM 739",
+      "depart_time": "14:10",
+      "arrive_time": "16:10",
+      "stops": 0,
+      "duration_min": 120,
+      "dep_airport": "KIX",
+      "arr_airport": "GMP",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/MM.png",
       "options": [
         {
-          "price": 267474,
+          "price": 266504,
           "airline": "피치항공",
           "flight_number": "MM 739",
           "depart_time": "14:10",
@@ -43,7 +58,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 267474,
+          "price": 266504,
           "airline": "피치항공",
           "flight_number": "MM 743",
           "depart_time": "16:00",
@@ -55,7 +70,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 267474,
+          "price": 266504,
           "airline": "피치항공",
           "flight_number": "MM 709",
           "depart_time": "18:10",
@@ -67,7 +82,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 270753,
+          "price": 269771,
           "airline": "에어부산",
           "flight_number": "BX 332",
           "depart_time": "15:40",
@@ -79,7 +94,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 278950,
+          "price": 277938,
           "airline": "에어부산",
           "flight_number": "BX 374",
           "depart_time": "18:00",
@@ -91,7 +106,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 286328,
+          "price": 285289,
           "airline": "Trinity Airways",
           "flight_number": "TW 304",
           "depart_time": "15:40",
@@ -103,7 +118,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 301902,
+          "price": 300807,
           "airline": "진에어",
           "flight_number": "LJ 384",
           "depart_time": "23:25",
@@ -115,7 +130,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 310099,
+          "price": 308975,
           "airline": "피치항공",
           "flight_number": "MM 711",
           "depart_time": "19:50",
@@ -127,7 +142,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 310919,
+          "price": 309791,
           "airline": "Trinity Airways",
           "flight_number": "TW 306",
           "depart_time": "19:10",
@@ -139,7 +154,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 332560,
+          "price": 331353,
           "airline": "제주항공",
           "flight_number": "7C 1372",
           "depart_time": "18:20",
@@ -151,7 +166,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 341249,
+          "price": 340010,
           "airline": "진에어",
           "flight_number": "LJ 330",
           "depart_time": "14:50",
@@ -163,19 +178,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 341249,
-          "airline": "진에어",
-          "flight_number": "LJ 368",
-          "depart_time": "17:50",
-          "arrive_time": "19:50",
-          "stops": 0,
-          "dep_airport": "KIX",
-          "arr_airport": "ICN",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LJ.png",
-          "date": "2027-02-10"
-        },
-        {
-          "price": 360922,
+          "price": 359612,
           "airline": "진에어",
           "flight_number": "LJ 356",
           "depart_time": "17:35",
@@ -187,7 +190,67 @@
           "date": "2027-02-10"
         },
         {
-          "price": 380595,
+          "price": 359612,
+          "airline": "진에어",
+          "flight_number": "LJ 368",
+          "depart_time": "17:50",
+          "arrive_time": "19:50",
+          "stops": 0,
+          "dep_airport": "KIX",
+          "arr_airport": "ICN",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LJ.png",
+          "date": "2027-02-10"
+        },
+        {
+          "price": 371047,
+          "airline": "에어서울",
+          "flight_number": "RS 354",
+          "depart_time": "16:00",
+          "arrive_time": "17:55",
+          "stops": 0,
+          "dep_airport": "KIX",
+          "arr_airport": "ICN",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/RS.png",
+          "date": "2027-02-10"
+        },
+        {
+          "price": 371047,
+          "airline": "에어서울",
+          "flight_number": "RS 382",
+          "depart_time": "18:00",
+          "arrive_time": "20:05",
+          "stops": 0,
+          "dep_airport": "KIX",
+          "arr_airport": "ICN",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/RS.png",
+          "date": "2027-02-10"
+        },
+        {
+          "price": 373900,
+          "airline": "Aero K Airlines",
+          "flight_number": "RF 317",
+          "depart_time": "19:20",
+          "arrive_time": "21:05",
+          "stops": 0,
+          "dep_airport": "KIX",
+          "arr_airport": "CJJ",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/RF.png",
+          "date": "2027-02-10"
+        },
+        {
+          "price": 373900,
+          "airline": "Aero K Airlines",
+          "flight_number": "RF 305",
+          "depart_time": "20:20",
+          "arrive_time": "22:15",
+          "stops": 0,
+          "dep_airport": "KIX",
+          "arr_airport": "CJJ",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/RF.png",
+          "date": "2027-02-10"
+        },
+        {
+          "price": 379214,
           "airline": "Trinity Airways",
           "flight_number": "TW 308",
           "depart_time": "23:10",
@@ -199,7 +262,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 386661,
+          "price": 385258,
           "airline": "제주항공",
           "flight_number": "7C 1328",
           "depart_time": "16:25",
@@ -211,7 +274,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 386661,
+          "price": 385258,
           "airline": "제주항공",
           "flight_number": "7C 1394",
           "depart_time": "17:00",
@@ -223,7 +286,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 386661,
+          "price": 385258,
           "airline": "제주항공",
           "flight_number": "7C 1306",
           "depart_time": "19:40",
@@ -235,7 +298,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 431008,
+          "price": 429444,
           "airline": "대한항공",
           "flight_number": "KE 2122",
           "depart_time": "20:20",
@@ -247,7 +310,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 471994,
+          "price": 470281,
           "airline": "대한항공",
           "flight_number": "KE 734",
           "depart_time": "19:45",
@@ -259,7 +322,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 471994,
+          "price": 470281,
           "airline": "대한항공",
           "flight_number": "KE 2120",
           "depart_time": "19:55",
@@ -271,7 +334,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 644134,
+          "price": 641797,
           "airline": "대한항공",
           "flight_number": "KE 728",
           "depart_time": "14:00",
@@ -283,7 +346,7 @@
           "date": "2027-02-10"
         },
         {
-          "price": 644134,
+          "price": 641797,
           "airline": "대한항공",
           "flight_number": "KE 726",
           "depart_time": "18:10",
@@ -316,15 +379,15 @@
   },
   "status": "active",
   "summary": {
-    "current": 267474,
-    "current_date": "2026-12-06",
-    "prev": 245258,
+    "current": 266504,
+    "current_date": "2026-12-07",
+    "prev": 267474,
     "min": 245258,
     "max": 267474,
-    "avg": 256366,
-    "days": 2
+    "avg": 259745,
+    "days": 3
   },
-  "updated_at": "2026-12-07T18:55:36+09:00",
+  "updated_at": "2026-12-07T18:56:32+09:00",
   "next_check": null,
   "last_check": null,
   "schedule_kst": []
