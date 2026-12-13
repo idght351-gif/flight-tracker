@@ -61,7 +61,7 @@
       "to": "SEL,CJJ",
       "date": "2027-02-10",
       "return_date": null,
-      "depart_after": "14:00",
+      "depart_after": "15:00",
       "depart_before": "24:00",
       "adults": 1,
       "travel_class": "economy",
