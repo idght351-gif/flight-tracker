@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T16:21:14+09:00",
+  "updated_at": "2026-12-13T11:25:15+09:00",
   "routes": [
     {
       "id": "icn-cts-20270629",
@@ -13,53 +13,23 @@
       "alert_below": null,
       "status": "active",
       "cost": 4,
-      "last_checked_at": "2026-12-12T16:21:14+09:00",
+      "last_checked_at": "2026-12-13T11:25:15+09:00",
       "summary": {
         "current": 610050,
-        "current_date": "2026-12-12",
-        "prev": 608316,
-        "min": 607638,
-        "max": 624681,
-        "avg": 616274,
-        "days": 16
+        "current_date": "2026-12-13",
+        "prev": null,
+        "min": 610050,
+        "max": 610050,
+        "avg": 610050,
+        "days": 1
       },
       "next_check": null,
       "last_check": null,
       "spark": [
-        624681,
-        624656,
-        624316,
-        624511,
-        623437,
-        621343,
-        621411,
-        621453,
-        613098,
-        608688,
-        608950,
-        608781,
-        607638,
-        609051,
-        608316,
         610050
       ],
       "spark_dates": [
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01",
-        "2026-12-04",
-        "2026-12-05",
-        "2026-12-06",
-        "2026-12-07",
-        "2026-12-09",
-        "2026-12-10",
-        "2026-12-12"
+        "2026-12-13"
       ]
     },
     {
@@ -171,14 +141,14 @@
   "quota": {
     "plan_name": "Free Plan",
     "searches_per_month": 250,
-    "plan_searches_left": 63,
+    "plan_searches_left": 58,
     "extra_credits": 0,
-    "total_searches_left": 63,
-    "this_month_usage": 187,
+    "total_searches_left": 58,
+    "this_month_usage": 192,
     "plan_renewal_date": "2026-12-23",
     "account_rate_limit_per_hour": 250,
     "daily_usage": 0,
-    "checked_at": "2026-12-12T16:21:14+09:00"
+    "checked_at": "2026-12-13T11:25:15+09:00"
   },
   "schedule_kst": [],
   "last_scheduled_date": "2026-11-26"
