@@ -14,9 +14,32 @@
       "dep_airport": "ICN",
       "arr_airport": "CTS",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
+      "return_airline": "Trinity Airways",
+      "return_flight_number": "TW 264",
+      "return_depart_time": "14:30",
+      "return_arrive_time": "17:40",
+      "return_stops": 0,
+      "return_dep_airport": "CTS",
+      "return_arr_airport": "ICN",
+      "return_airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png"
+    },
+    {
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14T17:33:30+09:00",
+      "price": 608042,
+      "error": null,
+      "airline": "Trinity Airways",
+      "flight_number": "TW 263",
+      "depart_time": "10:10",
+      "arrive_time": "13:00",
+      "stops": 0,
+      "duration_min": 170,
+      "dep_airport": "ICN",
+      "arr_airport": "CTS",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
       "return_options": [
         {
-          "price": 610050,
+          "price": 608042,
           "airline": "Trinity Airways",
           "flight_number": "TW 264",
           "depart_time": "14:30",
@@ -28,7 +51,7 @@
           "date": "2027-07-05"
         },
         {
-          "price": 677126,
+          "price": 674692,
           "airline": "대한항공",
           "flight_number": "KE 762",
           "depart_time": "14:30",
@@ -40,7 +63,7 @@
           "date": "2027-07-05"
         },
         {
-          "price": 677126,
+          "price": 674692,
           "airline": "대한항공",
           "flight_number": "KE 766",
           "depart_time": "15:05",
@@ -52,7 +75,7 @@
           "date": "2027-07-05"
         },
         {
-          "price": 726506,
+          "price": 723759,
           "airline": "대한항공",
           "flight_number": "KE 770",
           "depart_time": "16:20",
@@ -74,7 +97,7 @@
       "return_airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
       "options": [
         {
-          "price": 610050,
+          "price": 608042,
           "airline": "Trinity Airways",
           "flight_number": "TW 263",
           "depart_time": "10:10",
@@ -86,7 +109,7 @@
           "date": "2027-06-29"
         },
         {
-          "price": 637800,
+          "price": 671942,
           "airline": "대한항공",
           "flight_number": "KE 761",
           "depart_time": "10:15",
@@ -98,7 +121,7 @@
           "date": "2027-06-29"
         },
         {
-          "price": 637800,
+          "price": 671942,
           "airline": "대한항공",
           "flight_number": "KE 765",
           "depart_time": "10:35",
@@ -110,7 +133,7 @@
           "date": "2027-06-29"
         },
         {
-          "price": 637800,
+          "price": 671942,
           "airline": "대한항공",
           "flight_number": "KE 769",
           "depart_time": "12:35",
@@ -145,15 +168,15 @@
   },
   "status": "active",
   "summary": {
-    "current": 610050,
-    "current_date": "2026-12-13",
-    "prev": null,
-    "min": 610050,
+    "current": 608042,
+    "current_date": "2026-12-14",
+    "prev": 610050,
+    "min": 608042,
     "max": 610050,
-    "avg": 610050,
-    "days": 1
+    "avg": 609046,
+    "days": 2
   },
-  "updated_at": "2026-12-13T11:33:43+09:00",
+  "updated_at": "2026-12-14T17:33:30+09:00",
   "next_check": null,
   "last_check": null,
   "schedule_kst": []

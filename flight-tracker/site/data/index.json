@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T11:33:43+09:00",
+  "updated_at": "2026-12-14T17:33:30+09:00",
   "routes": [
     {
       "id": "icn-cts-20270629",
@@ -13,23 +13,25 @@
       "alert_below": null,
       "status": "active",
       "cost": 4,
-      "last_checked_at": "2026-12-13T11:32:59+09:00",
+      "last_checked_at": "2026-12-14T17:33:30+09:00",
       "summary": {
-        "current": 610050,
-        "current_date": "2026-12-13",
-        "prev": null,
-        "min": 610050,
+        "current": 608042,
+        "current_date": "2026-12-14",
+        "prev": 610050,
+        "min": 608042,
         "max": 610050,
-        "avg": 610050,
-        "days": 1
+        "avg": 609046,
+        "days": 2
       },
       "next_check": null,
       "last_check": null,
       "spark": [
-        610050
+        610050,
+        608042
       ],
       "spark_dates": [
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ]
     },
     {
@@ -108,37 +110,39 @@
       "alert_below": null,
       "status": "active",
       "cost": 1,
-      "last_checked_at": "2026-12-13T11:33:43+09:00",
+      "last_checked_at": "2026-12-14T17:33:30+09:00",
       "summary": {
-        "current": 268551,
-        "current_date": "2026-12-13",
-        "prev": null,
-        "min": 268551,
+        "current": 267027,
+        "current_date": "2026-12-14",
+        "prev": 268551,
+        "min": 267027,
         "max": 268551,
-        "avg": 268551,
-        "days": 1
+        "avg": 267789,
+        "days": 2
       },
       "next_check": null,
       "last_check": null,
       "spark": [
-        268551
+        268551,
+        267027
       ],
       "spark_dates": [
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ]
     }
   ],
   "quota": {
     "plan_name": "Free Plan",
     "searches_per_month": 250,
-    "plan_searches_left": 53,
+    "plan_searches_left": 49,
     "extra_credits": 0,
-    "total_searches_left": 53,
-    "this_month_usage": 197,
+    "total_searches_left": 49,
+    "this_month_usage": 201,
     "plan_renewal_date": "2026-12-23",
     "account_rate_limit_per_hour": 250,
     "daily_usage": 0,
-    "checked_at": "2026-12-13T11:33:43+09:00"
+    "checked_at": "2026-12-14T17:33:30+09:00"
   },
   "schedule_kst": [],
   "last_scheduled_date": "2026-11-26"
