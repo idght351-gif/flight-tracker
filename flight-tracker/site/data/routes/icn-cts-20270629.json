@@ -37,56 +37,6 @@
       "dep_airport": "ICN",
       "arr_airport": "CTS",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
-      "return_options": [
-        {
-          "price": 608042,
-          "airline": "Trinity Airways",
-          "flight_number": "TW 264",
-          "depart_time": "14:30",
-          "arrive_time": "17:40",
-          "stops": 0,
-          "dep_airport": "CTS",
-          "arr_airport": "ICN",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
-          "date": "2027-07-05"
-        },
-        {
-          "price": 674692,
-          "airline": "대한항공",
-          "flight_number": "KE 762",
-          "depart_time": "14:30",
-          "arrive_time": "17:45",
-          "stops": 0,
-          "dep_airport": "CTS",
-          "arr_airport": "ICN",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/KE.png",
-          "date": "2027-07-05"
-        },
-        {
-          "price": 674692,
-          "airline": "대한항공",
-          "flight_number": "KE 766",
-          "depart_time": "15:05",
-          "arrive_time": "18:10",
-          "stops": 0,
-          "dep_airport": "CTS",
-          "arr_airport": "ICN",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/KE.png",
-          "date": "2027-07-05"
-        },
-        {
-          "price": 723759,
-          "airline": "대한항공",
-          "flight_number": "KE 770",
-          "depart_time": "16:20",
-          "arrive_time": "19:30",
-          "stops": 0,
-          "dep_airport": "CTS",
-          "arr_airport": "ICN",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/KE.png",
-          "date": "2027-07-05"
-        }
-      ],
       "return_airline": "Trinity Airways",
       "return_flight_number": "TW 264",
       "return_depart_time": "14:30",
@@ -94,57 +44,13 @@
       "return_stops": 0,
       "return_dep_airport": "CTS",
       "return_arr_airport": "ICN",
-      "return_airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
-      "options": [
-        {
-          "price": 608042,
-          "airline": "Trinity Airways",
-          "flight_number": "TW 263",
-          "depart_time": "10:10",
-          "arrive_time": "13:00",
-          "stops": 0,
-          "dep_airport": "ICN",
-          "arr_airport": "CTS",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png",
-          "date": "2027-06-29"
-        },
-        {
-          "price": 671942,
-          "airline": "대한항공",
-          "flight_number": "KE 761",
-          "depart_time": "10:15",
-          "arrive_time": "13:00",
-          "stops": 0,
-          "dep_airport": "ICN",
-          "arr_airport": "CTS",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/KE.png",
-          "date": "2027-06-29"
-        },
-        {
-          "price": 671942,
-          "airline": "대한항공",
-          "flight_number": "KE 765",
-          "depart_time": "10:35",
-          "arrive_time": "13:25",
-          "stops": 0,
-          "dep_airport": "ICN",
-          "arr_airport": "CTS",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/KE.png",
-          "date": "2027-06-29"
-        },
-        {
-          "price": 671942,
-          "airline": "대한항공",
-          "flight_number": "KE 769",
-          "depart_time": "12:35",
-          "arrive_time": "15:20",
-          "stops": 0,
-          "dep_airport": "ICN",
-          "arr_airport": "CTS",
-          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/KE.png",
-          "date": "2027-06-29"
-        }
-      ]
+      "return_airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TW.png"
+    },
+    {
+      "date": "2026-12-15",
+      "checked_at": "2026-12-15T20:35:24+09:00",
+      "price": null,
+      "error": "오는 편 2027-07-05 조건에 맞는 편 없음 (검색 결과 1개 · 경유 조건 통과 1개 · 시간대까지 통과 1개)"
     }
   ],
   "alert_state": {},
@@ -176,7 +82,7 @@
     "avg": 609046,
     "days": 2
   },
-  "updated_at": "2026-12-14T17:33:30+09:00",
+  "updated_at": "2026-12-15T20:35:24+09:00",
   "next_check": null,
   "last_check": null,
   "schedule_kst": []
